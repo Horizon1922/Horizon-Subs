@@ -8,23 +8,23 @@ Subtitle projects currently being transcribed and prepared for release.
 <table>
 <tr>
 <td width="240" valign="top">
-<a href="https://youtu.be/EvUCbXdBrvM?si=0T-Abc5ukfAZOKW_">
+<a href="https://youtu.be/EvUCbXdBrvM">
 <img src="https://i.ytimg.com/vi/EvUCbXdBrvM/hqdefault.jpg" width="240" alt="Adventure Mode! thumbnail">
 </a>
 </td>
 <td valign="top">
 
-### [Adventure Mode!](https://youtu.be/EvUCbXdBrvM?si=0T-Abc5ukfAZOKW_)
+### [Adventure Mode!](https://youtu.be/EvUCbXdBrvM)
 
-Episode 01 · English · In Progress
+Episode 01 · English · Completed
 
-**65.8%**
+**100.0%**
 
-<img src="assets/progress/adventure-mode-episode-01-1.svg" width="100%" alt="65.8% complete">
+<img src="assets/progress/adventure-mode-episode-01-1.svg" width="100%" alt="100.0% complete">
 
-08:20 / 12:40
+12:40 / 12:40
 
-[▶ Watch on YouTube](https://youtu.be/EvUCbXdBrvM?si=0T-Abc5ukfAZOKW_)
+[▶ Watch on YouTube](https://youtu.be/EvUCbXdBrvM)
 
 </td>
 </tr>
