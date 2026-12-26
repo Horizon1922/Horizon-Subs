@@ -1,0 +1,13 @@
+
+{
+  "projects": [
+    {
+      "title": "Adventure Mode!",
+      "episode": "Episode 01",
+      "language": "English",
+      "youtube": "https://www.youtube.com/watch?v=VIDEO_ID",
+      "duration": "00:12:40",
+      "last_timestamp": "00:08:20"
+    }
+  ]
+}
