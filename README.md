@@ -30,6 +30,22 @@ Each release may include:
 - Language information
 - Release notes and revision history
 
+
+## 🎬 Currently in Production
+
+Subtitle projects currently being transcribed and prepared for release.
+
+<!-- PROGRESS:START -->
+
+_No active subtitle projects at the moment._
+
+<!-- PROGRESS:END -->
+
+Progress is calculated using the latest subtitle timestamp relative to the original video's total duration.
+
+[Browse completed subtitle releases →](https://github.com/Horizon1922/Horizon-Subs/releases)
+
+
 ## 📄 Supported Formats
 
 | Format | Description |
