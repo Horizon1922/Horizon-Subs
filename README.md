@@ -1,51 +1,74 @@
-Horizon-Subs
 
-Subtitle Distribution & Archive
+# Horizon-Subs
 
-Horizon-Subs is an independent subtitle project dedicated to creating and distributing original subtitle transcriptions for audiovisual content.
+### Subtitle Distribution & Archive
 
-Our goal is to provide organized, accessible, and carefully transcribed subtitles through downloadable releases.
-
-Releases
-
-All subtitle distributions are published through GitHub Releases.
-
-"Browse All Releases" (https://github.com/Horizon1922/Horizon-Subs/releases)
-
-Each release may include:
-
-- Subtitle files
-- Supported subtitle formats
-- Language information
-- Release notes and revision history
-
-Supported Formats
-
-- SRT — SubRip
-- ASS — Advanced SubStation Alpha
-- VTT — WebVTT
-- TTML — Timed Text Markup Language
-
-Authorship
-
-Subtitle transcriptions published by Horizon-Subs are independently produced.
-
-Horizon-Subs does not claim ownership of the original audiovisual works or their underlying dialogue.
-
-Licensing
-
-- Repository documentation and original repository materials: Apache License 2.0.
-- Original subtitle contributions: Intended to use Creative Commons Attribution 4.0 International (CC BY 4.0), subject to applicable third-party rights.
-
-See "SUBTITLE-LICENSING.md" for further information.
-
-Project Information
-
-- Project: Horizon-Subs
-- Repository: "Horizon-Subs" (https://github.com/Horizon1922/Horizon-Subs)
-- Distribution: GitHub Releases
-- Maintainer: Horizon1922
+An independent subtitle project focused on original transcription, subtitle quality, and organized distribution.
 
 ---
 
-Horizon-Subs — Independent subtitle transcription and distribution.
+<p align="center">
+
+**EXPLORE · DOWNLOAD · PRESERVE**
+
+</p>
+
+## 📥 Releases
+
+All subtitle distributions are published through GitHub Releases.
+
+<p align="center">
+
+### [Browse All Releases →](https://github.com/Horizon1922/Horizon-Subs/releases)
+
+</p>
+
+Each release may include:
+
+- Original subtitle files
+- Available subtitle formats
+- Language information
+- Release notes and revision history
+
+## 📄 Supported Formats
+
+| Format | Description |
+|:---:|---|
+| `.srt` | SubRip |
+| `.ass` | Advanced SubStation Alpha |
+| `.vtt` | WebVTT |
+| `.ttml` | Timed Text Markup Language |
+
+## ✍️ Authorship
+
+All subtitle transcriptions published by Horizon-Subs are independently produced.
+
+Horizon-Subs does not claim ownership of the original audiovisual works or their underlying dialogue.
+
+## ⚖️ Licensing
+
+Horizon-Subs uses separate licensing arrangements for repository materials and subtitle contributions.
+
+- **Repository materials:** Apache License 2.0.
+- **Original subtitle contributions:** Intended to be licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), subject to applicable third-party rights.
+
+For details, see [`SUBTITLE-LICENSING.md`](SUBTITLE-LICENSING.md).
+
+## ℹ️ Project Information
+
+| | |
+|---|---|
+| **Project** | Horizon-Subs |
+| **Maintainer** | Horizon1922 |
+| **Distribution** | GitHub Releases |
+| **Repository** | [Horizon-Subs](https://github.com/Horizon1922/Horizon-Subs) |
+
+---
+
+<p align="center">
+
+**Horizon-Subs**
+
+*Independent subtitle transcription and distribution.*
+
+</p>
