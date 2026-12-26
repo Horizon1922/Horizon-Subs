@@ -18,11 +18,11 @@ Subtitle projects currently being transcribed and prepared for release.
 
 Episode 01 · English · In Progress
 
-**8.9%**
+**8.8%**
 
-<img src="assets/progress/adventure-mode-episode-01-1.svg" width="100%" alt="8.9% complete">
+<img src="assets/progress/adventure-mode-episode-01-1.svg" width="100%" alt="8.8% complete">
 
-01:08 / 12:40
+01:08 / 12:57
 
 [▶ Watch on YouTube](https://youtu.be/EvUCbXdBrvM)
 
