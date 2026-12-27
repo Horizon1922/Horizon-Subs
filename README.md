@@ -1,4 +1,3 @@
-
 # Horizon-Subs
 
 ### Subtitle & Lyrics Distribution Archive
@@ -7,65 +6,26 @@ An independent subtitle and lyrics project focused on transcription, synchroniza
 
 ---
 
-<p align="center">
-
-**EXPLORE · DOWNLOAD · PRESERVE**
-
-</p>
+<p align="center"><strong>EXPLORE · DOWNLOAD · PRESERVE</strong></p>
 
 ## 🎬 Currently in Production
 
 Subtitle and lyrics projects currently being transcribed, synchronized, and prepared for release.
 
 <!-- PROGRESS:START -->
-
-<div>
-<a href="https://www.youtube.com/watch?v=EvUCbXdBrvM"><img src="https://i.ytimg.com/vi/EvUCbXdBrvM/maxresdefault.jpg" width="100%" alt="Adventure Mode! thumbnail"></a>
-
-<h3><a href="https://www.youtube.com/watch?v=EvUCbXdBrvM">Adventure Mode!</a></h3>
-
-<p><kbd>EPISODE 01</kbd> <kbd>ENGLISH</kbd> <kbd>IN PROGRESS</kbd></p>
-
-<table width="100%">
-  <tr>
-    <td><strong>SUBTITLE PROGRESS</strong></td>
-    <td align="right"><strong>8.7%</strong></td>
-  </tr>
-</table>
-
-<img src="assets/progress/adventure-mode-01-progress.svg?v=68-777"
-     width="100%" height="10"
-     alt="Adventure Mode! Episode 01 subtitles: 8.7% complete">
-
-<table width="100%">
-  <tr>
-    <td><sub>01:08 completed</sub></td>
-    <td align="center"><sub>11:49 remaining</sub></td>
-    <td align="right"><sub>12:57 total</sub></td>
-  </tr>
-</table>
-
-
-
-<p><sub>Progress is calculated using the latest subtitle timestamp relative to the original video's total duration.</sub></p>
-</div>
-
 <!-- PROGRESS:END -->
 
 [Browse completed releases →](https://github.com/Horizon1922/Horizon-Subs/releases)
 
 ---
 
-
 ## 📥 Releases
 
 Subtitle and lyrics distributions are published through GitHub Releases.
 
-<p align="center">
+<p align="center"><strong><a href="https://github.com/Horizon1922/Horizon-Subs/releases">Browse All Releases →</a></strong></p>
 
-### [Browse All Releases →](https://github.com/Horizon1922/Horizon-Subs/releases)
-
-</p>
+> **Note:** No releases have been published yet. Projects listed under *Currently in Production* will appear here once they're finished.
 
 Each release may include:
 
@@ -87,7 +47,6 @@ Previews may demonstrate:
 - **Format compatibility:** Differences in how individual formats represent and display content.
 
 Each release may include previews corresponding to its available subtitle and lyrics files.
-
 
 ## 📄 Supported Formats
 
@@ -141,7 +100,7 @@ For complete licensing terms, attribution requirements, and copyright informatio
 
 ## ℹ️ Project Information
 
-| | |
+| Field | Details |
 |---|---|
 | **Project** | Horizon-Subs |
 | **Maintainer** | Horizon1922 |
@@ -151,10 +110,4 @@ For complete licensing terms, attribution requirements, and copyright informatio
 
 ---
 
-<p align="center">
-
-**Horizon-Subs**
-
-*Independent subtitle transcription, lyrics synchronization, and distribution.*
-
-</p>
+<p align="center"><strong>Horizon-Subs</strong><br><em>Independent subtitle transcription, lyrics synchronization, and distribution.</em></p>
