@@ -14,23 +14,11 @@ Subtitle and lyrics projects currently being transcribed, synchronized, and prep
 
 <!-- PROGRESS:START -->
 
-<div>
-<a href="https://www.youtube.com/watch?v=EvUCbXdBrvM"><img src="https://i.ytimg.com/vi/EvUCbXdBrvM/maxresdefault.jpg" width="100%" alt="Adventure Mode! thumbnail"></a>
 
-<h3><a href="https://www.youtube.com/watch?v=EvUCbXdBrvM">Adventure Mode!</a></h3>
-
-<p><kbd>EPISODE 01</kbd> <kbd>ENGLISH</kbd> <kbd>IN PROGRESS</kbd></p>
-
-<img src="assets/progress/adventure-mode-01-progress.svg?v=68-777"
-     width="100%" height="72"
-     alt="Adventure Mode! Episode 01 subtitles: 8.7% complete, 01:08 of 12:57">
-
-<p><sub><i>ℹ️ Progress follows the latest subtitle timestamp against the video's total length.</i></sub></p>
-</div>
 
 <!-- PROGRESS:END -->
 
-[Browse completed releases →](https://github.com/Horizon1922/Horizon-Subs/releases)
+<p align="center"><a href="https://github.com/Horizon1922/Horizon-Subs/releases">Browse completed releases →</a></p>
 
 ---
 
