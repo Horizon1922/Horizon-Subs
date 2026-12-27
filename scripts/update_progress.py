@@ -112,21 +112,68 @@ def format_time(seconds):
     return f"{minutes:02}:{seconds:02}"
 
 
-def make_progress_svg(filename, percentage, color):
+def make_card_svg(filename, percentage, percent_text, color,
+                  current, duration, show_percentage, show_timestamps):
+    """One SVG holding the heading, the bar and the time row.
+
+    GitHub strips width="100%" from HTML tables, so alignment is done
+    here instead. Sizes are percentages (no viewBox), so the bar keeps
+    its real pixel height at any width. Colors adapt to light/dark.
+    Returns the SVG's pixel height.
+    """
     PROGRESS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # No viewBox: sizes are percentages, so the bar keeps its real
-    # pixel height at any width (a fixed viewBox shrinks it on phones).
+    bar_y = 30
+    height = 72 if show_timestamps else 48
+    radius = BAR_HEIGHT // 2
+
+    pct = (
+        f'<text class="pct" x="100%" y="19" text-anchor="end" '
+        f'fill="{color}">{percent_text}%</text>'
+        if show_percentage
+        else ""
+    )
+
+    footer = ""
+    if show_timestamps:
+        remaining = duration - current
+        footer = f'''
+  <text class="small" y="62">
+    <tspan class="value">{format_time(current)}</tspan> completed
+  </text>
+  <text class="small" x="50%" y="62" text-anchor="middle">
+    <tspan class="value">{format_time(remaining)}</tspan> remaining
+  </text>
+  <text class="small" x="100%" y="62" text-anchor="end">
+    <tspan class="value">{format_time(duration)}</tspan> total
+  </text>'''
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
-    width="100%" height="{BAR_HEIGHT}">
-  <rect width="100%" height="{BAR_HEIGHT}" rx="{BAR_HEIGHT // 2}"
-        fill="{TRACK_COLOR}"/>
-  <rect width="{percentage:.2f}%" height="{BAR_HEIGHT}" rx="{BAR_HEIGHT // 2}"
-        fill="{color}"/>
+    width="100%" height="{height}">
+  <title>Subtitle progress: {percent_text}%</title>
+  <style>
+    text {{ font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }}
+    .label {{ font-size: 11px; font-weight: 600; letter-spacing: 1.2px; fill: #57606a; }}
+    .pct   {{ font-size: 20px; font-weight: 700; }}
+    .small {{ font-size: 12px; fill: #57606a; }}
+    .value {{ font-weight: 600; fill: #1f2328; }}
+    .track {{ fill: #d0d7de; }}
+    @media (prefers-color-scheme: dark) {{
+      .label, .small {{ fill: #8b949e; }}
+      .value {{ fill: #e6edf3; }}
+      .track {{ fill: {TRACK_COLOR}; }}
+    }}
+  </style>
+  <text class="label" y="17">SUBTITLE PROGRESS</text>
+  {pct}
+  <rect class="track" y="{bar_y}" width="100%" height="{BAR_HEIGHT}" rx="{radius}"/>
+  <rect y="{bar_y}" width="{percentage:.2f}%" height="{BAR_HEIGHT}" rx="{radius}"
+        fill="{color}"/>{footer}
 </svg>'''
 
     (PROGRESS_DIR / filename).write_text(svg, encoding="utf-8")
     GENERATED.add(filename)
+    return height
 
 
 def make_placeholder_svg(filename, title):
@@ -359,47 +406,36 @@ def build_project(project, color, settings):
         f"<kbd>{html.escape(item)}</kbd>" for item in badges if item
     )
 
-    # Full-width tables so align="right" really reaches the right edge.
-    if settings.get("show_percentage", True):
-        progress_heading = f'''<table width="100%">
-  <tr>
-    <td><strong>SUBTITLE PROGRESS</strong></td>
-    <td align="right"><strong>{percent_text}%</strong></td>
-  </tr>
-</table>'''
-    else:
-        progress_heading = "<p><strong>SUBTITLE PROGRESS</strong></p>"
-
-    if settings.get("show_timestamps", True):
-        remaining = duration - current
-        timestamps_html = f'''<table width="100%">
-  <tr>
-    <td><sub>{format_time(current)} completed</sub></td>
-    <td align="center"><sub>{format_time(remaining)} remaining</sub></td>
-    <td align="right"><sub>{format_time(duration)} total</sub></td>
-  </tr>
-</table>'''
-    else:
-        timestamps_html = ""
-
-    updated = project.get("updated")
-    updated_html = (
-        f"<p><sub>Last updated: {html.escape(str(updated))}</sub></p>"
-        if updated
-        else ""
-    )
-
     svg_filename = f"{project_id}-progress.svg"
-    make_progress_svg(svg_filename, percentage, color)
+
+    card_height = make_card_svg(
+        svg_filename,
+        percentage,
+        percent_text,
+        color,
+        current,
+        duration,
+        settings.get("show_percentage", True),
+        settings.get("show_timestamps", True),
+    )
 
     alt_text = html.escape(
         f"{raw_title} {raw_subtitle}".strip()
-        + f" subtitles: {percent_text}% complete",
+        + f" subtitles: {percent_text}% complete, "
+        + f"{format_time(current)} of {format_time(duration)}",
         quote=True,
     )
 
     # ?v= changes with the progress so GitHub's image cache refreshes.
     cache_bust = f"{current}-{duration}"
+
+    updated = project.get("updated")
+    note = "Progress follows the latest subtitle timestamp against the video's total length."
+
+    if updated:
+        note = f"🕒 Updated {html.escape(str(updated))} &nbsp;·&nbsp; " + note
+    else:
+        note = "ℹ️ " + note
 
     return f'''<div>
 {thumbnail_html}
@@ -408,17 +444,11 @@ def build_project(project, color, settings):
 
 <p>{badge_html}</p>
 
-{progress_heading}
-
 <img src="assets/progress/{svg_filename}?v={cache_bust}"
-     width="100%" height="{BAR_HEIGHT}"
+     width="100%" height="{card_height}"
      alt="{alt_text}">
 
-{timestamps_html}
-
-{updated_html}
-
-<p><sub>Progress is calculated using the latest subtitle timestamp relative to the original video's total duration.</sub></p>
+<p><sub><i>{note}</i></sub></p>
 </div>'''
 
 
