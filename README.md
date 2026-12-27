@@ -7,17 +7,32 @@ Subtitle projects currently being transcribed and prepared for release.
 
 <div>
 <a href="https://www.youtube.com/watch?v=EvUCbXdBrvM"><img src="https://i.ytimg.com/vi/EvUCbXdBrvM/hqdefault.jpg" width="100%" alt="Adventure Mode! thumbnail"></a>
-<br>
+
+<h3><a href="https://www.youtube.com/watch?v=EvUCbXdBrvM">Adventure Mode!</a></h3>
+
+<p><kbd>EPISODE</kbd> <kbd>EPISODE 01</kbd> <kbd>ENGLISH</kbd> <kbd>IN PROGRESS</kbd></p>
+
+
+<table>
+  <tr>
+    <td><strong>SUBTITLE PROGRESS</strong></td>
+    <td align="right"><strong>8.8%</strong></td>
+  </tr>
+</table>
+
 <img src="assets/progress/adventure-mode-01-progress.svg"
      width="100%" height="8"
      alt="8.8% complete">
-<br>
-<strong><a href="https://www.youtube.com/watch?v=EvUCbXdBrvM">Adventure Mode!</a></strong>
-<br>
-<small>Episode · Episode 01 · English · In Progress</small>
-<br>
-<small><strong>8.8%</strong>
-· 01:08 / 12:57</small>
+
+
+<table>
+  <tr>
+    <td><sub>01:08 completed</sub></td>
+    <td align="right"><sub>12:57 total</sub></td>
+  </tr>
+</table>
+
+<p><sub>Progress is calculated using the latest subtitle timestamp relative to the original video's total duration.</sub></p>
 </div>
 
 <!-- PROGRESS:END -->
