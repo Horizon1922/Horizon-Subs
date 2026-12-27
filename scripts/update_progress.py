@@ -26,6 +26,12 @@ PROJECT_TYPES = {
     "other": "Other",
 }
 
+STATUS_EMOJI = {
+    "COMPLETED": "\u2705",
+    "NOT STARTED": "\u26aa",
+    "IN PROGRESS": "\U0001F534",
+}
+
 STATUS_LABELS = {
     "completed": "COMPLETED",
     "not_started": "NOT STARTED",
@@ -112,21 +118,59 @@ def format_time(seconds):
     return f"{minutes:02}:{seconds:02}"
 
 
-def make_card_svg(filename, percentage, percent_text, color,
-                  current, duration, show_percentage, show_timestamps):
-    """One SVG holding the heading, the bar and the time row.
+def pill_width(text, extra=0):
+    return len(text) * 8.0 + 22 + extra
 
-    GitHub strips width="100%" from HTML tables, so alignment is done
-    here instead. Sizes are percentages (no viewBox), so the bar keeps
-    its real pixel height at any width. Colors adapt to light/dark.
+
+def make_card_svg(filename, title, badges, status, percentage,
+                  percent_text, color, current, duration,
+                  show_percentage, show_timestamps):
+    """One SVG card: background panel, glowing title, pill badges and
+    the progress section (heading, bar, times).
+
+    Sizes are percentages (no viewBox), so the bar keeps its real pixel
+    height at any width. GitHub strips width="100%" from HTML tables, so
+    alignment is done here. Colors adapt to light/dark.
     Returns the SVG's pixel height.
     """
     PROGRESS_DIR.mkdir(parents=True, exist_ok=True)
 
-    bar_y = 30
-    height = 72 if show_timestamps else 48
     radius = BAR_HEIGHT // 2
+    prog_y = 108
+    inner_h = 68 if show_timestamps else 46
+    height = prog_y + inner_h + 16
 
+    # --- title (shrinks for long titles) ---
+    safe_title = html.escape(title)
+    title_size = 26 if len(title) <= 20 else max(16, 26 * 20 / len(title))
+
+    # --- pill badges, centered as a group ---
+    status_colors = {
+        "COMPLETED": "#2ea043",
+        "NOT STARTED": "#8b949e",
+        "IN PROGRESS": color,
+    }
+    pills = []
+    x = 0
+    for label in badges:
+        w = pill_width(label)
+        pills.append(
+            f'<rect class="pill" x="{x}" width="{w:.0f}" height="22" rx="11"/>'
+            f'<text class="badge" x="{x + w / 2:.1f}" y="15" '
+            f'text-anchor="middle">{html.escape(label)}</text>'
+        )
+        x += w + 8
+
+    w = pill_width(status, extra=14)
+    pills.append(
+        f'<rect class="pill" x="{x}" width="{w:.0f}" height="22" rx="11"/>'
+        f'<circle cx="{x + 14}" cy="11" r="4" fill="{status_colors[status]}"/>'
+        f'<text class="badge" x="{x + 26}" y="15">{status}</text>'
+    )
+    total_w = x + w
+    pills_svg = "\n      ".join(pills)
+
+    # --- progress section (same layout as before) ---
     pct = (
         f'<text class="pct" x="100%" y="19" text-anchor="end" '
         f'fill="{color}">{percent_text}%</text>'
@@ -138,37 +182,74 @@ def make_card_svg(filename, percentage, percent_text, color,
     if show_timestamps:
         remaining = duration - current
         footer = f'''
-  <text class="small" y="62">
-    <tspan class="value">{format_time(current)}</tspan> completed
-  </text>
-  <text class="small" x="50%" y="62" text-anchor="middle">
-    <tspan class="value">{format_time(remaining)}</tspan> remaining
-  </text>
-  <text class="small" x="100%" y="62" text-anchor="end">
-    <tspan class="value">{format_time(duration)}</tspan> total
-  </text>'''
+    <text class="small" y="62"><tspan class="value">{format_time(current)}</tspan> completed</text>
+    <text class="small" x="50%" y="62" text-anchor="middle"><tspan class="value">{format_time(remaining)}</tspan> remaining</text>
+    <text class="small" x="100%" y="62" text-anchor="end"><tspan class="value">{format_time(duration)}</tspan> total</text>'''
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
     width="100%" height="{height}">
-  <title>Subtitle progress: {percent_text}%</title>
+  <title>{safe_title}: subtitle progress {percent_text}%</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop class="bg1" offset="0"/>
+      <stop class="bg2" offset="1"/>
+    </linearGradient>
+    <linearGradient id="tg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{color}"/>
+      <stop offset="1" stop-color="#ff8a4c"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
+      <feColorMatrix in="b" type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.5 0" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
   <style>
     text {{ font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }}
+    .bg1 {{ stop-color: #ffffff; }}
+    .bg2 {{ stop-color: #f3f5f8; }}
+    .panel {{ fill: url(#bg); stroke: #d0d7de; }}
+    .divider {{ stroke: #d0d7de; }}
+    .title {{ font-weight: 800; letter-spacing: 0.5px; }}
+    .pill {{ fill: #ffffff; stroke: #d0d7de; }}
+    .badge {{ font-size: 10.5px; font-weight: 600; letter-spacing: 1px; fill: #57606a; }}
     .label {{ font-size: 11px; font-weight: 600; letter-spacing: 1.2px; fill: #57606a; }}
     .pct   {{ font-size: 20px; font-weight: 700; }}
     .small {{ font-size: 12px; fill: #57606a; }}
     .value {{ font-weight: 600; fill: #1f2328; }}
     .track {{ fill: #d0d7de; }}
     @media (prefers-color-scheme: dark) {{
-      .label, .small {{ fill: #8b949e; }}
+      .bg1 {{ stop-color: #161b22; }}
+      .bg2 {{ stop-color: #0d1117; }}
+      .panel {{ stroke: #30363d; }}
+      .divider {{ stroke: #30363d; }}
+      .pill {{ fill: #21262d; stroke: #30363d; }}
+      .badge, .label, .small {{ fill: #8b949e; }}
       .value {{ fill: #e6edf3; }}
       .track {{ fill: {TRACK_COLOR}; }}
     }}
   </style>
-  <text class="label" y="17">SUBTITLE PROGRESS</text>
-  {pct}
-  <rect class="track" y="{bar_y}" width="100%" height="{BAR_HEIGHT}" rx="{radius}"/>
-  <rect y="{bar_y}" width="{percentage:.2f}%" height="{BAR_HEIGHT}" rx="{radius}"
-        fill="{color}"/>{footer}
+
+  <rect class="panel" x="0" y="0" width="100%" height="{height}" rx="12" stroke-width="2"/>
+
+  <text class="title" x="50%" y="46" text-anchor="middle"
+        font-size="{title_size:.0f}" fill="url(#tg)" filter="url(#glow)">{safe_title}</text>
+
+  <svg x="50%" y="62" width="1" height="22" overflow="visible">
+    <g transform="translate({-total_w / 2:.1f} 0)">
+      {pills_svg}
+    </g>
+  </svg>
+
+  <line class="divider" x1="4%" x2="96%" y1="98" y2="98"/>
+
+  <svg x="4%" y="{prog_y}" width="92%" height="{inner_h}" overflow="visible">
+    <text class="label" y="17">SUBTITLE PROGRESS</text>
+    {pct}
+    <rect class="track" y="30" width="100%" height="{BAR_HEIGHT}" rx="{radius}"/>
+    <rect y="30" width="{percentage:.2f}%" height="{BAR_HEIGHT}" rx="{radius}" fill="{color}"/>{footer}
+  </svg>
 </svg>'''
 
     (PROGRESS_DIR / filename).write_text(svg, encoding="utf-8")
@@ -369,7 +450,6 @@ def build_project(project, color, settings):
 
     percentage = calculate_progress(project)
     percent_text = display_percentage(percentage)
-
     status = resolve_status(project, current, duration)
 
     thumbnail = resolve_thumbnail(project)
@@ -386,12 +466,6 @@ def build_project(project, color, settings):
         else img_tag
     )
 
-    title_html = (
-        f'<a href="{html.escape(source_url, quote=True)}">{title}</a>'
-        if source_url
-        else title
-    )
-
     # Badges. Skip the type badge when the subtitle already starts with it
     # (e.g. type "Episode" + subtitle "Episode 01" -> only "EPISODE 01").
     badges = []
@@ -399,17 +473,16 @@ def build_project(project, color, settings):
     if not raw_subtitle.lower().startswith(project_type.lower()):
         badges.append(project_type.upper())
 
-    badges.extend([raw_subtitle.upper(), language_text.upper(), status])
-
-    # Escape exactly once, here.
-    badge_html = " ".join(
-        f"<kbd>{html.escape(item)}</kbd>" for item in badges if item
-    )
+    badges.extend([raw_subtitle.upper(), language_text.upper()])
+    badges = [item for item in badges if item]
 
     svg_filename = f"{project_id}-progress.svg"
 
     card_height = make_card_svg(
         svg_filename,
+        raw_title,
+        badges,
+        status,
         percentage,
         percent_text,
         color,
@@ -429,6 +502,17 @@ def build_project(project, color, settings):
     # ?v= changes with the progress so GitHub's image cache refreshes.
     cache_bust = f"{current}-{duration}"
 
+    card_img = (
+        f'<img src="assets/progress/{svg_filename}?v={cache_bust}" '
+        f'width="100%" height="{card_height}" alt="{alt_text}">'
+    )
+
+    card_html = (
+        f'<a href="{html.escape(source_url, quote=True)}">{card_img}</a>'
+        if source_url
+        else card_img
+    )
+
     updated = project.get("updated")
     note = "Progress follows the latest subtitle timestamp against the video's total length."
 
@@ -440,15 +524,9 @@ def build_project(project, color, settings):
     return f'''<div>
 {thumbnail_html}
 
-<h3>{title_html}</h3>
+<p align="center">{card_html}</p>
 
-<p>{badge_html}</p>
-
-<img src="assets/progress/{svg_filename}?v={cache_bust}"
-     width="100%" height="{card_height}"
-     alt="{alt_text}">
-
-<p><sub><i>{note}</i></sub></p>
+<p align="center"><sub><i>{note}</i></sub></p>
 </div>'''
 
 
