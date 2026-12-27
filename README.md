@@ -5,30 +5,20 @@ Subtitle projects currently being transcribed and prepared for release.
 
 <!-- PROGRESS:START -->
 
-<table>
-<tr>
-<td width="240" valign="top">
-<a href="https://youtu.be/EvUCbXdBrvM">
-<img src="https://i.ytimg.com/vi/EvUCbXdBrvM/hqdefault.jpg" width="240" alt="Adventure Mode! thumbnail">
-</a>
-</td>
-<td valign="top">
-
-### [Adventure Mode!](https://youtu.be/EvUCbXdBrvM)
-
-Episode 01 · English · In Progress
-
-**8.8%**
-
-<img src="assets/progress/adventure-mode-episode-01-1.svg" width="100%" alt="8.8% complete">
-
-01:08 / 12:57
-
-[▶ Watch on YouTube](https://youtu.be/EvUCbXdBrvM)
-
-</td>
-</tr>
-</table>
+<div>
+<a href="https://www.youtube.com/watch?v=EvUCbXdBrvM"><img src="https://i.ytimg.com/vi/EvUCbXdBrvM/hqdefault.jpg" width="100%" alt="Adventure Mode! thumbnail"></a>
+<br>
+<img src="assets/progress/adventure-mode-01-progress.svg"
+     width="100%" height="8"
+     alt="8.8% complete">
+<br>
+<strong><a href="https://www.youtube.com/watch?v=EvUCbXdBrvM">Adventure Mode!</a></strong>
+<br>
+<small>Episode · Episode 01 · English · In Progress</small>
+<br>
+<small><strong>8.8%</strong>
+· 01:08 / 12:57</small>
+</div>
 
 <!-- PROGRESS:END -->
 
