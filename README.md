@@ -53,6 +53,7 @@ Subtitle and lyrics projects currently being transcribed, synchronized, and prep
 
 ---
 
+
 ## 📥 Releases
 
 Subtitle and lyrics distributions are published through GitHub Releases.
@@ -67,9 +68,23 @@ Each release may include:
 
 - Original subtitle transcriptions
 - Synchronized lyrics
-- Available subtitle and lyrics formats
+- Multiple subtitle and lyrics formats
+- Format-specific previews
 - Language and translation information
 - Release notes and revision history
+
+## 👁️ Format Previews
+
+Horizon-Subs provides previews for supported subtitle and lyrics formats, allowing users to inspect their presentation and formatting before downloading.
+
+Previews may demonstrate:
+
+- **Subtitle appearance:** Text presentation, positioning, styling, and formatting.
+- **Lyrics synchronization:** Line timing, word-level synchronization, and lyric presentation.
+- **Format compatibility:** Differences in how individual formats represent and display content.
+
+Each release may include previews corresponding to its available subtitle and lyrics files.
+
 
 ## 📄 Supported Formats
 
