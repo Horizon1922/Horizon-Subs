@@ -18,14 +18,14 @@
     </filter>
   </defs>
   <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    text { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif; }
     .bg1 { stop-color: #ffffff; }
     .bg2 { stop-color: #f3f5f8; }
     .panel { fill: url(#bg); stroke: #d0d7de; }
     .divider { stroke: #d0d7de; }
-    .title { font-weight: 800; letter-spacing: 0.5px; }
+    .title { font-weight: 700; letter-spacing: 0.5px; }
     .pill { fill: #ffffff; stroke: #d0d7de; }
-    .badge { font-size: 10.5px; font-weight: 600; letter-spacing: 1px; fill: #57606a; }
+    .badge { font-size: 10px; font-weight: 600; letter-spacing: 0.8px; fill: #57606a; }
     .label { font-size: 11px; font-weight: 600; letter-spacing: 1.2px; fill: #57606a; }
     .pct   { font-size: 20px; font-weight: 700; }
     .small { font-size: 12px; fill: #57606a; }
@@ -46,13 +46,14 @@
   <rect class="panel" x="0" y="0" width="100%" height="192" rx="12" stroke-width="2"/>
 
   <text class="title" x="50%" y="46" text-anchor="middle"
-        font-size="26" fill="url(#tg)" filter="url(#glow)">Adventure Mode!</text>
+        font-size="26" fill="url(#tg)" stroke="url(#tg)"
+        stroke-width="0.7" stroke-linejoin="round" filter="url(#glow)">Adventure Mode!</text>
 
   <svg x="50%" y="62" width="1" height="22" overflow="visible">
-    <g transform="translate(-160.0 0)">
-      <rect class="pill" x="0" width="102" height="22" rx="11"/><text class="badge" x="51.0" y="15" text-anchor="middle">EPISODE 01</text>
-      <rect class="pill" x="110.0" width="78" height="22" rx="11"/><text class="badge" x="149.0" y="15" text-anchor="middle">ENGLISH</text>
-      <rect class="pill" x="196.0" width="124" height="22" rx="11"/><circle cx="210.0" cy="11" r="4" fill="#ff0033"/><text class="badge" x="222.0" y="15">IN PROGRESS</text>
+    <g transform="translate(-140.0 0) scale(0.955)">
+      <rect class="pill" x="0" width="94" height="22" rx="11"/><text class="badge" x="47.0" y="15" text-anchor="middle">EPISODE 01</text>
+      <rect class="pill" x="100.0" width="72" height="22" rx="11"/><text class="badge" x="135.9" y="15" text-anchor="middle">ENGLISH</text>
+      <rect class="pill" x="177.8" width="115" height="22" rx="11"/><circle cx="190.8" cy="11" r="4" fill="#ff0033"/><text class="badge" x="201.8" y="15">IN PROGRESS</text>
     </g>
   </svg>
 
@@ -60,7 +61,7 @@
 
   <svg x="4%" y="108" width="92%" height="68" overflow="visible">
     <text class="label" y="17">SUBTITLE PROGRESS</text>
-    <text class="pct" x="100%" y="19" text-anchor="end" fill="#ff0033">8.7%</text>
+    <text class="pct" x="100%" y="19" text-anchor="end" fill="#ff0033" stroke="#ff0033" stroke-width="0.5" stroke-linejoin="round">8.7%</text>
     <rect class="track" y="30" width="100%" height="10" rx="5"/>
     <rect y="30" width="8.75%" height="10" rx="5" fill="#ff0033"/>
     <text class="small" y="62"><tspan class="value">01:08</tspan> completed</text>
