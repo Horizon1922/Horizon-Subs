@@ -12,7 +12,6 @@ Subtitle projects currently being transcribed and prepared for release.
 
 <p><kbd>EPISODE</kbd> <kbd>EPISODE 01</kbd> <kbd>ENGLISH</kbd> <kbd>IN PROGRESS</kbd></p>
 
-
 <table>
   <tr>
     <td><strong>SUBTITLE PROGRESS</strong></td>
@@ -23,7 +22,6 @@ Subtitle projects currently being transcribed and prepared for release.
 <img src="assets/progress/adventure-mode-01-progress.svg"
      width="100%" height="8"
      alt="8.8% complete">
-
 
 <table>
   <tr>
@@ -37,16 +35,15 @@ Subtitle projects currently being transcribed and prepared for release.
 
 <!-- PROGRESS:END -->
 
-Progress is calculated using the latest subtitle timestamp relative to the original video's total duration.
-
 [Browse completed subtitle releases →](https://github.com/Horizon1922/Horizon-Subs/releases)
 
+---
 
 # Horizon-Subs
 
 ### Subtitle Distribution & Archive
 
-An independent subtitle project focused on original transcription, subtitle quality, and organized distribution.
+An independent subtitle project focused on original transcription, subtitle quality, synchronization, and organized distribution across multiple formats.
 
 ---
 
@@ -69,10 +66,9 @@ All subtitle distributions are published through GitHub Releases.
 Each release may include:
 
 - Original subtitle files
-- Available subtitle formats
+- Available subtitle and lyrics formats
 - Language information
 - Release notes and revision history
-
 
 ## 📄 Supported Formats
 
@@ -82,21 +78,28 @@ Each release may include:
 | `.ass` | Advanced SubStation Alpha |
 | `.vtt` | WebVTT |
 | `.ttml` | Timed Text Markup Language |
+| `.lrc` | LRC Lyrics |
+| `.elrc` | Enhanced LRC |
 
-## ✍️ Authorship
+## ✍️ Authorship & Contributions
 
-All subtitle transcriptions published by Horizon-Subs are independently produced.
+Horizon-Subs independently produces subtitle transcriptions, synchronization, formatting, and other original contributions.
 
-Horizon-Subs does not claim ownership of the original audiovisual works or their underlying dialogue.
+The project may also include materials derived from external sources, including lyrics and translations. Such materials remain subject to their respective copyright and licensing conditions.
 
-## ⚖️ Licensing
+Horizon-Subs does not claim ownership of original audiovisual works, underlying dialogue, lyrics, or other third-party materials.
 
-Horizon-Subs uses separate licensing arrangements for repository materials and subtitle contributions.
+## ⚖️ Licensing & Copyright
 
-- **Repository materials:** Apache License 2.0.
-- **Original subtitle contributions:** Intended to be licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), subject to applicable third-party rights.
+Horizon-Subs applies separate licensing principles to repository materials and contributed subtitle content.
 
-For details, see [`SUBTITLE-LICENSING.md`](SUBTITLE-LICENSING.md).
+- **Repository materials:** Licensed under the Apache License 2.0, unless otherwise stated.
+- **Original subtitle contributions:** Intended to be licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), only to the extent that the contributor holds the necessary rights.
+- **Third-party materials:** Remain subject to their respective copyright and licensing conditions. Attribution does not automatically grant redistribution rights.
+- **Lyrics and translations:** May contain copyrighted or derivative material and are not automatically covered by the repository's general license.
+- **Synchronization and formatting:** Original timing, formatting, and technical contributions do not transfer ownership of the underlying text.
+
+For complete licensing terms, attribution requirements, and copyright information, see [`SUBTITLE-LICENSING.md`](SUBTITLE-LICENSING.md).
 
 ## ℹ️ Project Information
 
