@@ -120,7 +120,7 @@ def format_time(seconds):
 
 
 def pill_width(text, extra=0):
-    return len(text) * 8.0 + 22 + extra
+    return len(text) * 7.4 + 20 + extra
 
 
 def make_card_svg(filename, title, badges, status, percentage,
@@ -152,6 +152,7 @@ def make_card_svg(filename, title, badges, status, percentage,
         "IN PROGRESS": color,
     }
     pills = []
+    gap = 6
     x = 0
     for label in badges:
         w = pill_width(label)
@@ -160,21 +161,24 @@ def make_card_svg(filename, title, badges, status, percentage,
             f'<text class="badge" x="{x + w / 2:.1f}" y="15" '
             f'text-anchor="middle">{html.escape(label)}</text>'
         )
-        x += w + 8
+        x += w + gap
 
     w = pill_width(status, extra=14)
     pills.append(
         f'<rect class="pill" x="{x}" width="{w:.0f}" height="22" rx="11"/>'
-        f'<circle cx="{x + 14}" cy="11" r="4" fill="{status_colors[status]}"/>'
-        f'<text class="badge" x="{x + 26}" y="15">{status}</text>'
+        f'<circle cx="{x + 13}" cy="11" r="4" fill="{status_colors[status]}"/>'
+        f'<text class="badge" x="{x + 24}" y="15">{status}</text>'
     )
     total_w = x + w
+    # Shrink the row if it would not fit on a narrow phone.
+    fit = min(1.0, 280 / total_w)
     pills_svg = "\n      ".join(pills)
 
     # --- progress section (same layout as before) ---
     pct = (
         f'<text class="pct" x="100%" y="19" text-anchor="end" '
-        f'fill="{color}">{percent_text}%</text>'
+        f'fill="{color}" stroke="{color}" stroke-width="0.5" '
+        f'stroke-linejoin="round">{percent_text}%</text>'
         if show_percentage
         else ""
     )
@@ -207,14 +211,14 @@ def make_card_svg(filename, title, badges, status, percentage,
     </filter>
   </defs>
   <style>
-    text {{ font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }}
+    text {{ font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif; }}
     .bg1 {{ stop-color: #ffffff; }}
     .bg2 {{ stop-color: #f3f5f8; }}
     .panel {{ fill: url(#bg); stroke: #d0d7de; }}
     .divider {{ stroke: #d0d7de; }}
-    .title {{ font-weight: 800; letter-spacing: 0.5px; }}
+    .title {{ font-weight: 700; letter-spacing: 0.5px; }}
     .pill {{ fill: #ffffff; stroke: #d0d7de; }}
-    .badge {{ font-size: 10.5px; font-weight: 600; letter-spacing: 1px; fill: #57606a; }}
+    .badge {{ font-size: 10px; font-weight: 600; letter-spacing: 0.8px; fill: #57606a; }}
     .label {{ font-size: 11px; font-weight: 600; letter-spacing: 1.2px; fill: #57606a; }}
     .pct   {{ font-size: 20px; font-weight: 700; }}
     .small {{ font-size: 12px; fill: #57606a; }}
@@ -235,10 +239,11 @@ def make_card_svg(filename, title, badges, status, percentage,
   <rect class="panel" x="0" y="0" width="100%" height="{height}" rx="12" stroke-width="2"/>
 
   <text class="title" x="50%" y="46" text-anchor="middle"
-        font-size="{title_size:.0f}" fill="url(#tg)" filter="url(#glow)">{safe_title}</text>
+        font-size="{title_size:.0f}" fill="url(#tg)" stroke="url(#tg)"
+        stroke-width="0.7" stroke-linejoin="round" filter="url(#glow)">{safe_title}</text>
 
   <svg x="50%" y="62" width="1" height="22" overflow="visible">
-    <g transform="translate({-total_w / 2:.1f} 0)">
+    <g transform="translate({-total_w * fit / 2:.1f} 0) scale({fit:.3f})">
       {pills_svg}
     </g>
   </svg>
