@@ -1,11 +1,12 @@
 {
+  "version": 2,
   "settings": {
-    "title": "Currently in Production",
-    "show_thumbnail": true,
-    "show_progress_bar": true,
-    "progress_bar_color": "#ff0033",
-    "show_timestamps": true,
-    "show_status": true
+    "heading": "🎬 Currently in Production",
+    "layout": "list",
+    "thumbnail_width": "100%",
+    "progress_color": "#ff0033",
+    "show_percentage": true,
+    "show_timestamps": true
   },
   "projects": [
     {
@@ -16,8 +17,7 @@
 
       "source": {
         "platform": "youtube",
-        "url": "https://www.youtube.com/watch?v=EvUCbXdBrvM",
-        "video_id": "EvUCbXdBrvM"
+        "url": "https://www.youtube.com/watch?v=EvUCbXdBrvM"
       },
 
       "thumbnail": {
@@ -25,20 +25,15 @@
         "url": null
       },
 
-      "language": "English",
-      "status": "In Progress",
+      "languages": [
+        "English"
+      ],
+
+      "status": "in_progress",
 
       "progress": {
         "current": 68,
         "duration": 777
-      },
-
-      "display": {
-        "show_thumbnail": true,
-        "show_language": true,
-        "show_status": true,
-        "show_progress": true,
-        "show_timestamps": true
       }
     }
   ]
