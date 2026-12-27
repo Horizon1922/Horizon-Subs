@@ -1,3 +1,4 @@
+import hashlib
 import html
 import json
 import math
@@ -499,8 +500,11 @@ def build_project(project, color, settings):
         quote=True,
     )
 
-    # ?v= changes with the progress so GitHub's image cache refreshes.
-    cache_bust = f"{current}-{duration}"
+    # ?v= is a hash of the SVG itself, so GitHub's image cache refreshes
+    # whenever the card changes (progress OR design), and only then.
+    cache_bust = hashlib.sha1(
+        (PROGRESS_DIR / svg_filename).read_bytes()
+    ).hexdigest()[:8]
 
     card_img = (
         f'<img src="assets/progress/{svg_filename}?v={cache_bust}" '
