@@ -281,11 +281,11 @@ def calculate_progress(project):
     return current / duration * 100
 
 
-def build_project(project, color):
+def build_project(project, color, settings):
     title = html.escape(project["title"])
     project_id = project["id"]
-    project_type = PROJECT_TYPES[project.get("type", "other")]
 
+    project_type = PROJECT_TYPES[project.get("type", "other")]
     subtitle = html.escape(project.get("subtitle", ""))
 
     languages = project.get("languages", [])
@@ -298,11 +298,11 @@ def build_project(project, color):
     percentage = calculate_progress(project)
 
     if project.get("status") == "completed" or current == duration:
-        status = "Completed"
+        status = "COMPLETED"
     elif current == 0:
-        status = "Not Started"
+        status = "NOT STARTED"
     else:
-        status = "In Progress"
+        status = "IN PROGRESS"
 
     thumbnail = resolve_thumbnail(project)
 
@@ -326,21 +326,50 @@ def build_project(project, color):
         else title
     )
 
-    details = [
-        project_type,
-        subtitle,
-        language_text,
+    # Metadata badges
+    badges = [
+        project_type.upper(),
+        subtitle.upper(),
+        language_text.upper(),
         status,
     ]
 
-    details = [
-        html.escape(item)
-        for item in details
+    badge_html = " ".join(
+        f"<kbd>{html.escape(item)}</kbd>"
+        for item in badges
         if item
-    ]
+    )
 
-    details_text = " · ".join(details)
+    # Progress heading and percentage
+    show_percentage = settings.get("show_percentage", True)
 
+    if show_percentage:
+        progress_heading = f'''
+<table>
+  <tr>
+    <td><strong>SUBTITLE PROGRESS</strong></td>
+    <td align="right"><strong>{percentage:.1f}%</strong></td>
+  </tr>
+</table>'''
+    else:
+        progress_heading = '''
+<p><strong>SUBTITLE PROGRESS</strong></p>'''
+
+    # Current and total timestamps
+    show_timestamps = settings.get("show_timestamps", True)
+
+    if show_timestamps:
+        timestamps_html = f'''
+<table>
+  <tr>
+    <td><sub>{format_time(current)} completed</sub></td>
+    <td align="right"><sub>{format_time(duration)} total</sub></td>
+  </tr>
+</table>'''
+    else:
+        timestamps_html = ""
+
+    # Progress bar
     svg_filename = f"{project_id}-progress.svg"
 
     make_progress_svg(
@@ -351,28 +380,31 @@ def build_project(project, color):
 
     return f'''<div>
 {thumbnail_html}
-<br>
+
+<h3>{title_html}</h3>
+
+<p>{badge_html}</p>
+
+{progress_heading}
+
 <img src="assets/progress/{svg_filename}"
      width="100%" height="8"
      alt="{percentage:.1f}% complete">
-<br>
-<strong>{title_html}</strong>
-<br>
-<small>{details_text}</small>
-<br>
-<small><strong>{percentage:.1f}%</strong>
-· {format_time(current)} / {format_time(duration)}</small>
+
+{timestamps_html}
+
+<p><sub>Progress is calculated using the latest subtitle timestamp relative to the original video's total duration.</sub></p>
 </div>'''
 
 
-def render_readme(projects, color):
+def render_readme(projects, color, settings):
     entries = []
 
     used_ids = set()
 
     for project in projects:
         validate_project(project, used_ids)
-        entries.append(build_project(project, color))
+        entries.append(build_project(project, color, settings))
 
     if not entries:
         return "_No projects currently listed._"
@@ -405,7 +437,7 @@ def main():
     ):
         raise ValueError("Invalid progress_color. Use a hex color.")
 
-    dashboard = render_readme(projects, color)
+    dashboard = render_readme(projects, color, settings)
 
     readme = README_FILE.read_text(encoding="utf-8")
 
