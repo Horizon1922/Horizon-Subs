@@ -1,14 +1,45 @@
-
 {
+  "settings": {
+    "title": "Currently in Production",
+    "show_thumbnail": true,
+    "show_progress_bar": true,
+    "progress_bar_color": "#ff0033",
+    "show_timestamps": true,
+    "show_status": true
+  },
   "projects": [
     {
-       "title": "Adventure Mode!",
-       "episode": "Episode 01",
-       "language": "English",
-       "youtube": "https://youtu.be/EvUCbXdBrvM",
-       "duration": "00:12:57",
-       "last_timestamp": "00:01:08",
-       "completed": false
+      "id": "adventure-mode-01",
+      "title": "Adventure Mode!",
+      "subtitle": "Episode 01",
+      "type": "episode",
+
+      "source": {
+        "platform": "youtube",
+        "url": "https://www.youtube.com/watch?v=EvUCbXdBrvM",
+        "video_id": "EvUCbXdBrvM"
+      },
+
+      "thumbnail": {
+        "type": "youtube",
+        "url": null
+      },
+
+      "language": "English",
+      "status": "In Progress",
+
+      "progress": {
+        "current": 68,
+        "duration": 777
+      },
+
+      "display": {
+        "show_thumbnail": true,
+        "show_language": true,
+        "show_status": true,
+        "show_progress": true,
+        "show_timestamps": true
+      }
     }
   ]
 }
