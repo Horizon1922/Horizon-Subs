@@ -1,9 +1,10 @@
-
 import html
 import json
+import math
 import re
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "progress.json"
@@ -15,6 +16,7 @@ END_MARKER = "<!-- PROGRESS:END -->"
 
 DEFAULT_PROGRESS_COLOR = "#ff0033"
 TRACK_COLOR = "#30363d"
+BAR_HEIGHT = 10
 
 PROJECT_TYPES = {
     "video": "Video",
@@ -23,6 +25,15 @@ PROJECT_TYPES = {
     "documentary": "Documentary",
     "other": "Other",
 }
+
+STATUS_LABELS = {
+    "completed": "COMPLETED",
+    "not_started": "NOT STARTED",
+    "in_progress": "IN PROGRESS",
+}
+
+# Files generated during this run (used to clean up orphaned assets)
+GENERATED = set()
 
 
 def load_config():
@@ -75,6 +86,22 @@ def get_video_id(url):
     return video_id
 
 
+def youtube_thumbnail(video_id):
+    """Prefer the clean 16:9 maxres image; fall back to mqdefault
+    (also 16:9). hqdefault is 4:3 and shows black bars."""
+    maxres = f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg"
+
+    try:
+        request = Request(maxres, method="HEAD")
+        with urlopen(request, timeout=10) as response:
+            if response.status == 200:
+                return maxres
+    except Exception:
+        pass
+
+    return f"https://i.ytimg.com/vi/{video_id}/mqdefault.jpg"
+
+
 def format_time(seconds):
     hours, remainder = divmod(seconds, 3600)
     minutes, seconds = divmod(remainder, 60)
@@ -88,22 +115,18 @@ def format_time(seconds):
 def make_progress_svg(filename, percentage, color):
     PROGRESS_DIR.mkdir(parents=True, exist_ok=True)
 
-    width = 1200
-    height = 8
-    fill_width = width * percentage / 100
-
+    # No viewBox: sizes are percentages, so the bar keeps its real
+    # pixel height at any width (a fixed viewBox shrinks it on phones).
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
-    width="{width}" height="{height}" viewBox="0 0 {width} {height}">
-      <rect width="{width}" height="{height}" rx="4"
-            fill="{TRACK_COLOR}"/>
-      <rect width="{fill_width:.2f}" height="{height}" rx="4"
-            fill="{color}"/>
-    </svg>'''
+    width="100%" height="{BAR_HEIGHT}">
+  <rect width="100%" height="{BAR_HEIGHT}" rx="{BAR_HEIGHT // 2}"
+        fill="{TRACK_COLOR}"/>
+  <rect width="{percentage:.2f}%" height="{BAR_HEIGHT}" rx="{BAR_HEIGHT // 2}"
+        fill="{color}"/>
+</svg>'''
 
-    (PROGRESS_DIR / filename).write_text(
-        svg,
-        encoding="utf-8"
-    )
+    (PROGRESS_DIR / filename).write_text(svg, encoding="utf-8")
+    GENERATED.add(filename)
 
 
 def make_placeholder_svg(filename, title):
@@ -113,19 +136,17 @@ def make_placeholder_svg(filename, title):
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
     width="1200" height="675" viewBox="0 0 1200 675">
-      <rect width="1200" height="675" fill="#161b22"/>
-      <text x="600" y="338" text-anchor="middle"
-            dominant-baseline="middle"
-            fill="#8b949e" font-size="42"
-            font-family="Arial, sans-serif">
-        {safe_title}
-      </text>
-    </svg>'''
+  <rect width="1200" height="675" fill="#161b22"/>
+  <text x="600" y="338" text-anchor="middle"
+        dominant-baseline="middle"
+        fill="#8b949e" font-size="42"
+        font-family="Arial, sans-serif">
+    {safe_title}
+  </text>
+</svg>'''
 
-    (PROGRESS_DIR / filename).write_text(
-        svg,
-        encoding="utf-8"
-    )
+    (PROGRESS_DIR / filename).write_text(svg, encoding="utf-8")
+    GENERATED.add(filename)
 
 
 def resolve_thumbnail(project):
@@ -155,27 +176,17 @@ def resolve_thumbnail(project):
         if not source_url:
             raise ValueError("YouTube thumbnails require source.url.")
 
-        video_id = get_video_id(source_url)
-
-        return (
-            f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
-        )
+        return youtube_thumbnail(get_video_id(source_url))
 
     if thumbnail_type == "custom":
-        url = validate_url(
-            thumbnail.get("url"),
-            "thumbnail.url"
-        )
-        return url
+        return validate_url(thumbnail.get("url"), "thumbnail.url")
 
     if thumbnail_type == "auto":
         filename = f"{project['id']}-thumbnail.svg"
         make_placeholder_svg(filename, project["title"])
         return f"assets/progress/{filename}"
 
-    raise ValueError(
-        f"Unsupported thumbnail type: {thumbnail_type}"
-    )
+    raise ValueError(f"Unsupported thumbnail type: {thumbnail_type}")
 
 
 def validate_project(project, used_ids):
@@ -205,16 +216,12 @@ def validate_project(project, used_ids):
     project_type = project.get("type", "other")
 
     if project_type not in PROJECT_TYPES:
-        raise ValueError(
-            f"Unsupported project type: {project_type}"
-        )
+        raise ValueError(f"Unsupported project type: {project_type}")
 
     progress = project.get("progress")
 
     if not isinstance(progress, dict):
-        raise ValueError(
-            f"Project {project_id} needs a progress object."
-        )
+        raise ValueError(f"Project {project_id} needs a progress object.")
 
     current = progress.get("current")
     duration = progress.get("duration")
@@ -230,22 +237,17 @@ def validate_project(project, used_ids):
         )
 
     if duration <= 0:
-        raise ValueError(
-            f"Project {project_id}: duration must be positive."
-        )
+        raise ValueError(f"Project {project_id}: duration must be positive.")
 
     if current < 0 or current > duration:
         raise ValueError(
-            f"Project {project_id}: current must be between "
-            "0 and duration."
+            f"Project {project_id}: current must be between 0 and duration."
         )
 
     status = project.get("status")
 
     if status not in (None, "in_progress", "completed", "not_started"):
-        raise ValueError(
-            f"Project {project_id}: unsupported status."
-        )
+        raise ValueError(f"Project {project_id}: unsupported status.")
 
     if status == "completed" and current != duration:
         raise ValueError(
@@ -275,18 +277,41 @@ def calculate_progress(project):
     current = progress["current"]
     duration = progress["duration"]
 
-    if project.get("status") == "completed":
+    if project.get("status") == "completed" or current == duration:
         return 100.0
 
     return current / duration * 100
 
 
+def display_percentage(percentage):
+    """Round DOWN to one decimal so 99.96% never shows as 100.0%."""
+    if percentage >= 100:
+        return "100"
+
+    return f"{math.floor(percentage * 10) / 10:.1f}"
+
+
+def resolve_status(project, current, duration):
+    status = project.get("status")
+
+    if status:
+        return STATUS_LABELS[status]
+
+    if current == duration:
+        return STATUS_LABELS["completed"]
+    if current == 0:
+        return STATUS_LABELS["not_started"]
+
+    return STATUS_LABELS["in_progress"]
+
+
 def build_project(project, color, settings):
-    title = html.escape(project["title"])
+    raw_title = project["title"]
+    title = html.escape(raw_title)
     project_id = project["id"]
 
     project_type = PROJECT_TYPES[project.get("type", "other")]
-    subtitle = html.escape(project.get("subtitle", ""))
+    raw_subtitle = project.get("subtitle", "")
 
     languages = project.get("languages", [])
     language_text = ", ".join(languages)
@@ -296,87 +321,85 @@ def build_project(project, color, settings):
     duration = progress["duration"]
 
     percentage = calculate_progress(project)
+    percent_text = display_percentage(percentage)
 
-    if project.get("status") == "completed" or current == duration:
-        status = "COMPLETED"
-    elif current == 0:
-        status = "NOT STARTED"
-    else:
-        status = "IN PROGRESS"
+    status = resolve_status(project, current, duration)
 
     thumbnail = resolve_thumbnail(project)
-
     source_url = project.get("source", {}).get("url")
 
-    thumbnail_html = (
-        f'<a href="{html.escape(source_url, quote=True)}">'
+    img_tag = (
         f'<img src="{html.escape(thumbnail, quote=True)}" '
-        f'width="100%" alt="{title} thumbnail"></a>'
+        f'width="100%" alt="{title} thumbnail">'
+    )
+
+    thumbnail_html = (
+        f'<a href="{html.escape(source_url, quote=True)}">{img_tag}</a>'
         if source_url
-        else (
-            f'<img src="{html.escape(thumbnail, quote=True)}" '
-            f'width="100%" alt="{title} thumbnail">'
-        )
+        else img_tag
     )
 
     title_html = (
-        f'<a href="{html.escape(source_url, quote=True)}">'
-        f'{title}</a>'
+        f'<a href="{html.escape(source_url, quote=True)}">{title}</a>'
         if source_url
         else title
     )
 
-    # Metadata badges
-    badges = [
-        project_type.upper(),
-        subtitle.upper(),
-        language_text.upper(),
-        status,
-    ]
+    # Badges. Skip the type badge when the subtitle already starts with it
+    # (e.g. type "Episode" + subtitle "Episode 01" -> only "EPISODE 01").
+    badges = []
 
+    if not raw_subtitle.lower().startswith(project_type.lower()):
+        badges.append(project_type.upper())
+
+    badges.extend([raw_subtitle.upper(), language_text.upper(), status])
+
+    # Escape exactly once, here.
     badge_html = " ".join(
-        f"<kbd>{html.escape(item)}</kbd>"
-        for item in badges
-        if item
+        f"<kbd>{html.escape(item)}</kbd>" for item in badges if item
     )
 
-    # Progress heading and percentage
-    show_percentage = settings.get("show_percentage", True)
-
-    if show_percentage:
-        progress_heading = f'''
-<table>
+    # Full-width tables so align="right" really reaches the right edge.
+    if settings.get("show_percentage", True):
+        progress_heading = f'''<table width="100%">
   <tr>
     <td><strong>SUBTITLE PROGRESS</strong></td>
-    <td align="right"><strong>{percentage:.1f}%</strong></td>
+    <td align="right"><strong>{percent_text}%</strong></td>
   </tr>
 </table>'''
     else:
-        progress_heading = '''
-<p><strong>SUBTITLE PROGRESS</strong></p>'''
+        progress_heading = "<p><strong>SUBTITLE PROGRESS</strong></p>"
 
-    # Current and total timestamps
-    show_timestamps = settings.get("show_timestamps", True)
-
-    if show_timestamps:
-        timestamps_html = f'''
-<table>
+    if settings.get("show_timestamps", True):
+        remaining = duration - current
+        timestamps_html = f'''<table width="100%">
   <tr>
     <td><sub>{format_time(current)} completed</sub></td>
+    <td align="center"><sub>{format_time(remaining)} remaining</sub></td>
     <td align="right"><sub>{format_time(duration)} total</sub></td>
   </tr>
 </table>'''
     else:
         timestamps_html = ""
 
-    # Progress bar
-    svg_filename = f"{project_id}-progress.svg"
-
-    make_progress_svg(
-        svg_filename,
-        percentage,
-        color
+    updated = project.get("updated")
+    updated_html = (
+        f"<p><sub>Last updated: {html.escape(str(updated))}</sub></p>"
+        if updated
+        else ""
     )
+
+    svg_filename = f"{project_id}-progress.svg"
+    make_progress_svg(svg_filename, percentage, color)
+
+    alt_text = html.escape(
+        f"{raw_title} {raw_subtitle}".strip()
+        + f" subtitles: {percent_text}% complete",
+        quote=True,
+    )
+
+    # ?v= changes with the progress so GitHub's image cache refreshes.
+    cache_bust = f"{current}-{duration}"
 
     return f'''<div>
 {thumbnail_html}
@@ -387,19 +410,35 @@ def build_project(project, color, settings):
 
 {progress_heading}
 
-<img src="assets/progress/{svg_filename}"
-     width="100%" height="8"
-     alt="{percentage:.1f}% complete">
+<img src="assets/progress/{svg_filename}?v={cache_bust}"
+     width="100%" height="{BAR_HEIGHT}"
+     alt="{alt_text}">
 
 {timestamps_html}
+
+{updated_html}
 
 <p><sub>Progress is calculated using the latest subtitle timestamp relative to the original video's total duration.</sub></p>
 </div>'''
 
 
+def cleanup_orphans():
+    """Remove generated SVGs for projects that no longer exist."""
+    if not PROGRESS_DIR.exists():
+        return
+
+    for path in PROGRESS_DIR.glob("*.svg"):
+        is_generated_type = path.name.endswith(
+            ("-progress.svg", "-thumbnail.svg")
+        )
+
+        if is_generated_type and path.name not in GENERATED:
+            path.unlink()
+            print(f"Removed orphaned asset: {path.name}")
+
+
 def render_readme(projects, color, settings):
     entries = []
-
     used_ids = set()
 
     for project in projects:
@@ -427,10 +466,7 @@ def main():
 
     settings = data.get("settings", {})
 
-    color = settings.get(
-        "progress_color",
-        DEFAULT_PROGRESS_COLOR
-    )
+    color = settings.get("progress_color", DEFAULT_PROGRESS_COLOR)
 
     if not isinstance(color, str) or not re.fullmatch(
         r"#[0-9a-fA-F]{6}", color
@@ -438,6 +474,7 @@ def main():
         raise ValueError("Invalid progress_color. Use a hex color.")
 
     dashboard = render_readme(projects, color, settings)
+    cleanup_orphans()
 
     readme = README_FILE.read_text(encoding="utf-8")
 
@@ -453,20 +490,12 @@ def main():
     _, after = remainder.split(END_MARKER, 1)
 
     updated = (
-        before
-        + START_MARKER
-        + "\n\n"
-        + dashboard
-        + "\n\n"
-        + END_MARKER
-        + after
+        before + START_MARKER + "\n\n" + dashboard + "\n\n" + END_MARKER + after
     )
 
     README_FILE.write_text(updated, encoding="utf-8")
 
-    print(
-        f"Updated dashboard with {len(projects)} project(s)."
-    )
+    print(f"Updated dashboard with {len(projects)} project(s).")
 
 
 if __name__ == "__main__":
