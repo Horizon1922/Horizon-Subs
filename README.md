@@ -13,6 +13,38 @@ An independent subtitle and lyrics project focused on transcription, synchroniza
 Subtitle and lyrics projects currently being transcribed, synchronized, and prepared for release.
 
 <!-- PROGRESS:START -->
+
+<div>
+<a href="https://www.youtube.com/watch?v=EvUCbXdBrvM"><img src="https://i.ytimg.com/vi/EvUCbXdBrvM/maxresdefault.jpg" width="100%" alt="Adventure Mode! thumbnail"></a>
+
+<h3><a href="https://www.youtube.com/watch?v=EvUCbXdBrvM">Adventure Mode!</a></h3>
+
+<p><kbd>EPISODE 01</kbd> <kbd>ENGLISH</kbd> <kbd>IN PROGRESS</kbd></p>
+
+<table width="100%">
+  <tr>
+    <td><strong>SUBTITLE PROGRESS</strong></td>
+    <td align="right"><strong>8.7%</strong></td>
+  </tr>
+</table>
+
+<img src="assets/progress/adventure-mode-01-progress.svg?v=68-777"
+     width="100%" height="10"
+     alt="Adventure Mode! Episode 01 subtitles: 8.7% complete">
+
+<table width="100%">
+  <tr>
+    <td><sub>01:08 completed</sub></td>
+    <td align="center"><sub>11:49 remaining</sub></td>
+    <td align="right"><sub>12:57 total</sub></td>
+  </tr>
+</table>
+
+
+
+<p><sub>Progress is calculated using the latest subtitle timestamp relative to the original video's total duration.</sub></p>
+</div>
+
 <!-- PROGRESS:END -->
 
 [Browse completed releases →](https://github.com/Horizon1922/Horizon-Subs/releases)
