@@ -1,7 +1,21 @@
 
+# Horizon-Subs
+
+### Subtitle & Lyrics Distribution Archive
+
+An independent subtitle and lyrics project focused on transcription, synchronization, translation, formatting, and organized distribution across multiple formats.
+
+---
+
+<p align="center">
+
+**EXPLORE · DOWNLOAD · PRESERVE**
+
+</p>
+
 ## 🎬 Currently in Production
 
-Subtitle projects currently being transcribed and prepared for release.
+Subtitle and lyrics projects currently being transcribed, synchronized, and prepared for release.
 
 <!-- PROGRESS:START -->
 
@@ -35,27 +49,13 @@ Subtitle projects currently being transcribed and prepared for release.
 
 <!-- PROGRESS:END -->
 
-[Browse completed subtitle releases →](https://github.com/Horizon1922/Horizon-Subs/releases)
+[Browse completed releases →](https://github.com/Horizon1922/Horizon-Subs/releases)
 
 ---
-
-# Horizon-Subs
-
-### Subtitle Distribution & Archive
-
-An independent subtitle project focused on original transcription, subtitle quality, synchronization, and organized distribution across multiple formats.
-
----
-
-<p align="center">
-
-**EXPLORE · DOWNLOAD · PRESERVE**
-
-</p>
 
 ## 📥 Releases
 
-All subtitle distributions are published through GitHub Releases.
+Subtitle and lyrics distributions are published through GitHub Releases.
 
 <p align="center">
 
@@ -65,12 +65,17 @@ All subtitle distributions are published through GitHub Releases.
 
 Each release may include:
 
-- Original subtitle files
+- Original subtitle transcriptions
+- Synchronized lyrics
 - Available subtitle and lyrics formats
-- Language information
+- Language and translation information
 - Release notes and revision history
 
 ## 📄 Supported Formats
+
+Horizon-Subs supports multiple subtitle and lyrics formats for compatibility with different media players, subtitle editors, and lyrics applications.
+
+### Subtitle Formats
 
 | Format | Description |
 |:---:|---|
@@ -78,26 +83,41 @@ Each release may include:
 | `.ass` | Advanced SubStation Alpha |
 | `.vtt` | WebVTT |
 | `.ttml` | Timed Text Markup Language |
+
+### Lyrics Formats
+
+| Format | Description |
+|:---:|---|
 | `.lrc` | LRC Lyrics |
 | `.elrc` | Enhanced LRC |
+| `.ttml` | Timed Text Markup Language |
 
 ## ✍️ Authorship & Contributions
 
-Horizon-Subs independently produces subtitle transcriptions, synchronization, formatting, and other original contributions.
+Horizon-Subs produces original subtitle transcriptions and independently handles synchronization, formatting, and other technical contributions.
 
-The project may also include materials derived from external sources, including lyrics and translations. Such materials remain subject to their respective copyright and licensing conditions.
+The project also works with lyrics transcription, synchronization, and translations. Lyrics may be sourced from external platforms, while translations may involve AI-assisted adaptation to preserve the original meaning, emotional tone, and artistic intent.
+
+Contributions may include:
+
+- Original subtitle transcription
+- Lyrics transcription and synchronization
+- Subtitle and lyrics formatting
+- Translation and language adaptation
+- Technical conversions between supported formats
 
 Horizon-Subs does not claim ownership of original audiovisual works, underlying dialogue, lyrics, or other third-party materials.
 
 ## ⚖️ Licensing & Copyright
 
-Horizon-Subs applies separate licensing principles to repository materials and contributed subtitle content.
+Horizon-Subs applies separate licensing principles to repository materials and contributed subtitle and lyrics content.
 
 - **Repository materials:** Licensed under the Apache License 2.0, unless otherwise stated.
 - **Original subtitle contributions:** Intended to be licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), only to the extent that the contributor holds the necessary rights.
-- **Third-party materials:** Remain subject to their respective copyright and licensing conditions. Attribution does not automatically grant redistribution rights.
-- **Lyrics and translations:** May contain copyrighted or derivative material and are not automatically covered by the repository's general license.
+- **Lyrics and external sources:** Lyrics obtained from external platforms remain subject to their respective copyright and licensing conditions. Attribution does not automatically grant redistribution rights.
+- **Translations:** AI-assisted or independently produced translations may constitute derivative works and are not automatically covered by the repository's general license.
 - **Synchronization and formatting:** Original timing, formatting, and technical contributions do not transfer ownership of the underlying text.
+- **Third-party materials:** Remain subject to their respective copyright and licensing conditions.
 
 For complete licensing terms, attribution requirements, and copyright information, see [`SUBTITLE-LICENSING.md`](SUBTITLE-LICENSING.md).
 
@@ -107,6 +127,7 @@ For complete licensing terms, attribution requirements, and copyright informatio
 |---|---|
 | **Project** | Horizon-Subs |
 | **Maintainer** | Horizon1922 |
+| **Content** | Subtitles & Lyrics |
 | **Distribution** | GitHub Releases |
 | **Repository** | [Horizon-Subs](https://github.com/Horizon1922/Horizon-Subs) |
 
@@ -116,6 +137,6 @@ For complete licensing terms, attribution requirements, and copyright informatio
 
 **Horizon-Subs**
 
-*Independent subtitle transcription and distribution.*
+*Independent subtitle transcription, lyrics synchronization, and distribution.*
 
 </p>
