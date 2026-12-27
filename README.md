@@ -21,28 +21,11 @@ Subtitle and lyrics projects currently being transcribed, synchronized, and prep
 
 <p><kbd>EPISODE 01</kbd> <kbd>ENGLISH</kbd> <kbd>IN PROGRESS</kbd></p>
 
-<table width="100%">
-  <tr>
-    <td><strong>SUBTITLE PROGRESS</strong></td>
-    <td align="right"><strong>8.7%</strong></td>
-  </tr>
-</table>
-
 <img src="assets/progress/adventure-mode-01-progress.svg?v=68-777"
-     width="100%" height="10"
-     alt="Adventure Mode! Episode 01 subtitles: 8.7% complete">
+     width="100%" height="72"
+     alt="Adventure Mode! Episode 01 subtitles: 8.7% complete, 01:08 of 12:57">
 
-<table width="100%">
-  <tr>
-    <td><sub>01:08 completed</sub></td>
-    <td align="center"><sub>11:49 remaining</sub></td>
-    <td align="right"><sub>12:57 total</sub></td>
-  </tr>
-</table>
-
-
-
-<p><sub>Progress is calculated using the latest subtitle timestamp relative to the original video's total duration.</sub></p>
+<p><sub><i>ℹ️ Progress follows the latest subtitle timestamp against the video's total length.</i></sub></p>
 </div>
 
 <!-- PROGRESS:END -->
