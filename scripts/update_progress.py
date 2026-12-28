@@ -37,6 +37,8 @@ STATUS_LABELS = {
     "completed": "COMPLETED",
     "not_started": "NOT STARTED",
     "in_progress": "IN PROGRESS",
+    "on_hold": "ON HOLD",
+    "pending": "PENDING",
 }
 
 # Files generated during this run (used to clean up orphaned assets)
@@ -150,6 +152,8 @@ def make_card_svg(filename, title, badges, status, percentage,
         "COMPLETED": "#2ea043",
         "NOT STARTED": "#8b949e",
         "IN PROGRESS": color,
+        "ON HOLD": "#d29922",
+        "PENDING": "#388bfd",
     }
     pills = []
     gap = 6
@@ -380,7 +384,7 @@ def validate_project(project, used_ids):
 
     status = project.get("status")
 
-    if status not in (None, "in_progress", "completed", "not_started"):
+    if status not in (None, *STATUS_LABELS):
         raise ValueError(f"Project {project_id}: unsupported status.")
 
     if status == "completed" and current != duration:
@@ -457,6 +461,8 @@ def build_project(project, color, settings):
     percentage = calculate_progress(project)
     percent_text = display_percentage(percentage)
     status = resolve_status(project, current, duration)
+    if status == "ON HOLD":
+        color = "#d29922"
 
     thumbnail = resolve_thumbnail(project)
     source_url = project.get("source", {}).get("url")
@@ -529,6 +535,12 @@ def build_project(project, color, settings):
         note = f"🕒 Updated {html.escape(str(updated))} &nbsp;·&nbsp; " + note
     else:
         note = "ℹ️ " + note
+
+    status_note = project.get("status_note")
+
+    if status_note:
+        icon = "⏸️" if status == "ON HOLD" else "📌"
+        note = f"{icon} <b>{html.escape(str(status_note))}</b><br>" + note
 
     return f'''<div>
 {thumbnail_html}
