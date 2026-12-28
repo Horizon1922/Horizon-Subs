@@ -69,6 +69,7 @@ Horizon-Subs supports multiple subtitle and lyrics formats for compatibility wit
 | `.ass` | Advanced SubStation Alpha |
 | `.vtt` | WebVTT |
 | `.ttml` | Timed Text Markup Language |
+| `.ttml` `.xml` | IMSC (Internet Media Subtitles and Captions) |
 
 ### Lyrics Formats
 
