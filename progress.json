@@ -1,9 +1,6 @@
 {
   "version": 2,
   "settings": {
-    "heading": "🎬 Currently in Production",
-    "layout": "list",
-    "thumbnail_width": "100%",
     "progress_color": "#ff0033",
     "show_percentage": true,
     "show_timestamps": true
@@ -25,11 +22,11 @@
         "url": null
       },
 
-      "languages": [
-        "English"
-      ],
+      "languages": ["English"],
 
-      "status": "in_progress",
+      "status": "on_hold",
+      "status_note": "On hold until I update this again.",
+      "updated": "2026-12-28",
 
       "progress": {
         "current": 68,
