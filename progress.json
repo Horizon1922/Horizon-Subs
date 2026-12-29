@@ -1,7 +1,7 @@
 {
   "version": 2,
   "settings": {
-    "progress_color": "#2ECC71"
+    "progress_color": "#2ECC71",
     "show_percentage": true,
     "show_timestamps": true
   },
