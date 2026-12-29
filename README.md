@@ -17,7 +17,7 @@ Subtitle and lyrics projects currently being transcribed, synchronized, and prep
 <div>
 <a href="https://www.youtube.com/watch?v=EvUCbXdBrvM"><img src="https://i.ytimg.com/vi/EvUCbXdBrvM/maxresdefault.jpg" width="100%" alt="Adventure Mode! thumbnail"></a>
 
-<p align="center"><a href="https://www.youtube.com/watch?v=EvUCbXdBrvM"><img src="assets/progress/adventure-mode-01-progress.svg?v=d9a675e1" width="100%" height="192" alt="Adventure Mode! Episode 01 subtitles: 8.7% complete, 01:08 of 12:57"></a></p>
+<p align="center"><a href="https://www.youtube.com/watch?v=EvUCbXdBrvM"><img src="assets/progress/adventure-mode-01-progress.svg?v=eeeb7a15" width="100%" height="192" alt="Adventure Mode! Episode 01 subtitles: 15.0% complete, 01:57 of 12:57"></a></p>
 
 <p align="center"><sub><i>🕒 Updated 2026-12-29 &nbsp;·&nbsp; Progress follows the latest subtitle timestamp against the video's total length.</i></sub></p>
 </div>
