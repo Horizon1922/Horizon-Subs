@@ -1,7 +1,7 @@
 {
   "version": 2,
   "settings": {
-    "progress_color": "#ff0033",
+    "progress_color": "#2ECC71"
     "show_percentage": true,
     "show_timestamps": true
   },
@@ -24,9 +24,9 @@
 
       "languages": ["English"],
 
-      "status": "on_hold",
-      "status_note": "On hold until I update this again.",
-      "updated": "2026-12-28",
+      "status": "in_progress",
+      "status_note": "",
+      "updated": "2026-12-29",
 
       "progress": {
         "current": 68,
